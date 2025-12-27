@@ -132,7 +132,7 @@ export default function Home() {
       <div className="w-full h-full">
         <Card className="shadow-2xl rounded-none h-full flex flex-col transform transition-all duration-300 border-0">
           <Header />
-          <CardContent className="p-6 flex-grow overflow-hidden flex flex-col md:w-full md:max-w-md md:mx-auto">
+          <CardContent className="p-6 flex-grow overflow-hidden flex flex-col">
             <QuoteDisplay taskHistory={taskHistory} currentTaskText={tasks.find(t => !t.completed)?.text} />
             <AddTaskForm onAddTask={handleAddTask} pastTasks={tasks.map(t => t.text).join(', ')} />
             <TaskList
@@ -142,7 +142,7 @@ export default function Home() {
               onReorder={handleReorderTask}
             />
           </CardContent>
-          <CardFooter className="flex-col gap-4 text-center text-xs text-muted-foreground p-6 border-t md:w-full md:max-w-md md:mx-auto">
+          <CardFooter className="flex-col gap-4 text-center text-xs text-muted-foreground p-6 border-t">
             <p>
               <span className="font-bold">{completedTasks.length}</span> of{" "}
               <span className="font-bold">{totalTasks}</span> tasks completed (max {MAX_TASKS})
