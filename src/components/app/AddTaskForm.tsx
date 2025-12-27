@@ -85,12 +85,12 @@ export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) 
             </FormItem>
           )}
         />
-        <div className="grid grid-cols-3 gap-2">
+        <div className="flex items-start gap-2">
           <FormField
             control={form.control}
             name="category"
             render={({ field }) => (
-              <FormItem className="col-span-2">
+              <FormItem className="flex-grow">
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -108,7 +108,7 @@ export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) 
               </FormItem>
             )}
           />
-          <Button type="button" variant="outline" onClick={handleSuggestTask} disabled={isSuggesting}>
+          <Button type="button" variant="outline" onClick={handleSuggestTask} disabled={isSuggesting} className="flex-shrink-0">
             <Sparkles className={`mr-2 h-4 w-4 ${isSuggesting ? 'animate-spin' : ''}`} />
             Suggest
           </Button>
