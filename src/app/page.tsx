@@ -122,17 +122,17 @@ export default function Home() {
   if (!isClient) {
     return (
       <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
-        <div className="w-full max-w-md h-screen" />
+        <div className="w-full h-screen" />
       </div>
     );
   }
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background font-body">
-      <div className="w-full max-w-md h-screen md:h-auto">
-        <Card className="shadow-2xl rounded-none md:rounded-lg h-full flex flex-col transform transition-all duration-300">
+    <main className="flex h-screen w-full flex-col items-center bg-background font-body">
+      <div className="w-full h-full">
+        <Card className="shadow-2xl rounded-none h-full flex flex-col transform transition-all duration-300 border-0">
           <Header />
-          <CardContent className="p-6 flex-grow overflow-hidden flex flex-col">
+          <CardContent className="p-6 flex-grow overflow-hidden flex flex-col md:w-full md:max-w-md md:mx-auto">
             <QuoteDisplay taskHistory={taskHistory} currentTaskText={tasks.find(t => !t.completed)?.text} />
             <AddTaskForm onAddTask={handleAddTask} pastTasks={tasks.map(t => t.text).join(', ')} />
             <TaskList
@@ -142,7 +142,7 @@ export default function Home() {
               onReorder={handleReorderTask}
             />
           </CardContent>
-          <CardFooter className="flex-col gap-4 text-center text-xs text-muted-foreground p-6 border-t">
+          <CardFooter className="flex-col gap-4 text-center text-xs text-muted-foreground p-6 border-t md:w-full md:max-w-md md:mx-auto">
             <p>
               <span className="font-bold">{completedTasks.length}</span> of{" "}
               <span className="font-bold">{totalTasks}</span> tasks completed (max {MAX_TASKS})
