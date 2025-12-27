@@ -31,9 +31,9 @@ const categoryIcons: Record<TaskCategory, React.ReactNode> = {
 };
 
 const categoryColors: Record<TaskCategory, string> = {
-    work: "text-blue-500",
-    personal: "text-purple-500",
-    health: "text-pink-500",
+    work: "text-blue-500", // Will be changed to theme colors
+    personal: "text-purple-500", // Will be changed to theme colors
+    health: "text-pink-500", // Will be changed to theme colors
 };
 
 
@@ -50,25 +50,39 @@ export default function TaskItem({
       <div
         className={cn(
           "flex items-center p-3 rounded-lg border transition-all duration-300 animate-fade-in group",
-          task.completed ? "bg-secondary/50" : "bg-card hover:bg-secondary/30"
+          task.completed
+            ? "bg-secondary/50 opacity-70"
+            : "bg-card hover:bg-secondary/30 shadow-sm hover:shadow-md"
         )}
       >
-        <div className={cn("mr-3", categoryColors[task.category])}>
-            {categoryIcons[task.category]}
-        </div>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <div className={cn("mr-3 p-1 rounded-full", 
+                task.category === 'work' && 'bg-blue-100 text-blue-600',
+                task.category === 'personal' && 'bg-purple-100 text-purple-600',
+                task.category === 'health' && 'bg-pink-100 text-pink-600',
+            )}>
+                {categoryIcons[task.category]}
+            </div>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p className="capitalize">{task.category}</p>
+          </TooltipContent>
+        </Tooltip>
+        
         <span
           className={cn(
-            "flex-grow text-sm",
+            "flex-grow text-sm transition-colors",
             task.completed ? "line-through text-muted-foreground" : "text-card-foreground"
           )}
         >
           {task.text}
         </span>
-        <div className="flex items-center space-x-1 ml-2 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div className="flex items-center space-x-1 ml-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onToggleComplete(task.id)}>
-                {task.completed ? <Undo /> : <Check />}
+                {task.completed ? <Undo className="text-yellow-500" /> : <Check className="text-green-500"/>}
               </Button>
             </TooltipTrigger>
             <TooltipContent>
@@ -100,7 +114,7 @@ export default function TaskItem({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => onDelete(task.id)}>
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive/70 hover:text-destructive" onClick={() => onDelete(task.id)}>
                 <Trash2 />
               </Button>
             </TooltipTrigger>
