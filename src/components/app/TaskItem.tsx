@@ -50,10 +50,10 @@ export default function TaskItem({
       >
         <Tooltip>
           <TooltipTrigger asChild>
-            <div className={cn("mr-3 p-1.5 rounded-full", 
-                task.category === 'work' && 'bg-primary/10 text-primary',
-                task.category === 'personal' && 'bg-accent text-accent-foreground',
-                task.category === 'health' && 'bg-green-500/10 text-green-600',
+            <div className={cn("mr-3 p-1.5 rounded-full flex-shrink-0", 
+                task.category === 'work' && 'bg-blue-500/10 text-blue-500',
+                task.category === 'personal' && 'bg-purple-500/10 text-purple-500',
+                task.category === 'health' && 'bg-green-500/10 text-green-500',
             )}>
                 {categoryIcons[task.category]}
             </div>

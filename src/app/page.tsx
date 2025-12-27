@@ -11,6 +11,8 @@ import DailySummary from "@/components/app/DailySummary";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { playCompletionSound } from "@/lib/sounds";
 
+const MAX_TASKS = 5;
+
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isClient, setIsClient] = useState(false);
@@ -43,10 +45,10 @@ export default function Home() {
   const taskHistory = completedTasks.map(t => t.text);
 
   const handleAddTask = (text: string, category: TaskCategory) => {
-    if (totalTasks >= 5) {
+    if (totalTasks >= MAX_TASKS) {
       toast({
         title: "Focus is key!",
-        description: "Maximum 5 tasks allowed for better focus.",
+        description: `Maximum ${MAX_TASKS} tasks allowed for better focus.`,
         variant: "destructive",
       });
       return;
@@ -126,10 +128,10 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background font-body">
-      <div className="w-full max-w-md h-screen">
-        <Card className="shadow-2xl rounded-none h-full flex flex-col transform transition-all duration-300">
+      <div className="w-full max-w-md h-full md:h-auto">
+        <Card className="shadow-2xl rounded-none md:rounded-lg h-full flex flex-col transform transition-all duration-300">
           <Header />
-          <CardContent className="p-6 flex-grow overflow-y-auto">
+          <CardContent className="p-6 flex-grow overflow-hidden flex flex-col">
             <QuoteDisplay taskHistory={taskHistory} currentTaskText={tasks.find(t => !t.completed)?.text} />
             <AddTaskForm onAddTask={handleAddTask} pastTasks={tasks.map(t => t.text).join(', ')} />
             <TaskList
@@ -139,10 +141,10 @@ export default function Home() {
               onReorder={handleReorderTask}
             />
           </CardContent>
-          <CardFooter className="flex-col gap-4 text-center text-xs text-muted-foreground p-6">
+          <CardFooter className="flex-col gap-4 text-center text-xs text-muted-foreground p-6 border-t">
             <p>
               <span className="font-bold">{completedTasks.length}</span> of{" "}
-              <span className="font-bold">{totalTasks}</span> tasks
+              <span className="font-bold">{totalTasks}</span> tasks completed (max {MAX_TASKS})
             </p>
             {completedTasks.length > 0 && <DailySummary completedTasks={completedTasks} />}
           </CardFooter>
