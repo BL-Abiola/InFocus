@@ -30,13 +30,6 @@ const categoryIcons: Record<TaskCategory, React.ReactNode> = {
   health: <HeartPulse className="h-4 w-4" />,
 };
 
-const categoryColors: Record<TaskCategory, string> = {
-    work: "text-blue-500", // Will be changed to theme colors
-    personal: "text-purple-500", // Will be changed to theme colors
-    health: "text-pink-500", // Will be changed to theme colors
-};
-
-
 export default function TaskItem({
   task,
   onToggleComplete,
@@ -49,18 +42,18 @@ export default function TaskItem({
     <TooltipProvider>
       <div
         className={cn(
-          "flex items-center p-3 rounded-lg border transition-all duration-300 animate-fade-in group",
+          "flex items-center p-3 rounded-lg border transition-all duration-300 group",
           task.completed
-            ? "bg-secondary/50 opacity-70"
-            : "bg-card hover:bg-secondary/30 shadow-sm hover:shadow-md"
+            ? "bg-card/50 opacity-60"
+            : "bg-card hover:bg-secondary/60 shadow-sm hover:shadow-md"
         )}
       >
         <Tooltip>
           <TooltipTrigger asChild>
-            <div className={cn("mr-3 p-1 rounded-full", 
-                task.category === 'work' && 'bg-blue-100 text-blue-600',
-                task.category === 'personal' && 'bg-purple-100 text-purple-600',
-                task.category === 'health' && 'bg-pink-100 text-pink-600',
+            <div className={cn("mr-3 p-1.5 rounded-full", 
+                task.category === 'work' && 'bg-primary/10 text-primary',
+                task.category === 'personal' && 'bg-accent text-accent-foreground',
+                task.category === 'health' && 'bg-green-500/10 text-green-600',
             )}>
                 {categoryIcons[task.category]}
             </div>
@@ -78,7 +71,7 @@ export default function TaskItem({
         >
           {task.text}
         </span>
-        <div className="flex items-center space-x-1 ml-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+        <div className="flex items-center space-x-0 ml-2 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onToggleComplete(task.id)}>
