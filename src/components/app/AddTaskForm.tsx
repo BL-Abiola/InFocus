@@ -108,8 +108,8 @@ export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) 
               </FormItem>
             )}
           />
-          <Button type="button" variant="outline" onClick={handleSuggestTask} disabled={isSuggesting} className="w-full">
-            <Sparkles className={`mr-2 h-4 w-4 ${isSuggesting ? 'animate-spin' : ''}`} />
+          <Button type="button" variant="secondary" onClick={handleSuggestTask} disabled={isSuggesting} className="w-full">
+            <Sparkles className={`mr-2 h-4 w-4 text-accent-foreground/80 ${isSuggesting ? 'animate-spin' : ''}`} />
             Suggest
           </Button>
         </div>
