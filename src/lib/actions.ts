@@ -1,7 +1,7 @@
 'use server';
 
 import { generateContextualQuote, ContextualQuoteInput } from '@/ai/flows/contextual-quote-generation';
-import { suggestTask, SuggestTaskInput } from '@/ai/flows/smart-task-suggestions';
+import { suggestTasks, SuggestTasksInput } from '@/ai/flows/smart-task-suggestions';
 
 export async function getAIQuote(input: ContextualQuoteInput) {
     try {
@@ -14,13 +14,13 @@ export async function getAIQuote(input: ContextualQuoteInput) {
     }
 }
 
-export async function getAITaskSuggestion(input: SuggestTaskInput) {
+export async function getAITaskSuggestions(input: SuggestTasksInput) {
     try {
-        const result = await suggestTask(input);
+        const result = await suggestTasks(input);
         return result;
     } catch (error) {
-        console.error('Error suggesting task:', error);
+        console.error('Error suggesting tasks:', error);
         // Provide a graceful fallback
-        return { suggestedTask: "Plan your next move" };
+        return { suggestedTasks: ["Plan your next move", "Review your goals", "Take a short break"] };
     }
 }

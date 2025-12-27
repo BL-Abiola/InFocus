@@ -21,9 +21,10 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Plus, Sparkles } from "lucide-react";
 import type { TaskCategory } from "@/lib/types";
-import { getAITaskSuggestion } from "@/lib/actions";
+import { getAITaskSuggestions } from "@/lib/actions";
 
 const categories: { value: TaskCategory; label: string }[] = [
   { value: "work", label: "Work" },
@@ -43,6 +44,9 @@ type AddTaskFormProps = {
 
 export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) {
   const [isSuggesting, setIsSuggesting] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -58,16 +62,23 @@ export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) 
 
   const handleSuggestTask = async () => {
     setIsSuggesting(true);
+    setPopoverOpen(false);
     const timeOfDay = new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening";
     try {
-        const suggestion = await getAITaskSuggestion({ timeOfDay, pastTasks });
-        if (suggestion.suggestedTask) {
-            form.setValue("text", suggestion.suggestedTask);
+        const result = await getAITaskSuggestions({ timeOfDay, pastTasks });
+        if (result.suggestedTasks && result.suggestedTasks.length > 0) {
+            setSuggestions(result.suggestedTasks);
+            setPopoverOpen(true);
         }
     } finally {
         setIsSuggesting(false);
     }
   };
+
+  const handleSuggestionClick = (suggestion: string) => {
+    form.setValue("text", suggestion);
+    setPopoverOpen(false);
+  }
 
   return (
     <Form {...form}>
@@ -85,12 +96,12 @@ export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) 
             </FormItem>
           )}
         />
-        <div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-2 space-y-2 sm:space-y-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <FormField
             control={form.control}
             name="category"
             render={({ field }) => (
-              <FormItem className="sm:col-span-2">
+              <FormItem>
                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -108,10 +119,24 @@ export default function AddTaskForm({ onAddTask, pastTasks }: AddTaskFormProps) 
               </FormItem>
             )}
           />
-          <Button type="button" variant="secondary" onClick={handleSuggestTask} disabled={isSuggesting} className="w-full">
-            <Sparkles className={`mr-2 h-4 w-4 text-accent-foreground/80 ${isSuggesting ? 'animate-spin' : ''}`} />
-            Suggest
-          </Button>
+          <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
+            <PopoverTrigger asChild>
+                <Button type="button" variant="secondary" onClick={handleSuggestTask} disabled={isSuggesting} className="w-full">
+                    <Sparkles className={`mr-2 h-4 w-4 text-accent-foreground/80 ${isSuggesting ? 'animate-spin' : ''}`} />
+                    Get AI Suggestion
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[--radix-popover-trigger-width]">
+                <div className="space-y-2">
+                    <p className="font-medium text-sm">Suggestions</p>
+                    {suggestions.map((suggestion, i) => (
+                        <Button key={i} variant="ghost" size="sm" className="w-full justify-start" onClick={() => handleSuggestionClick(suggestion)}>
+                            {suggestion}
+                        </Button>
+                    ))}
+                </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
         <Button type="submit" className="w-full font-headline font-bold">
