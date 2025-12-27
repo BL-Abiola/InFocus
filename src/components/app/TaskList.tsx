@@ -14,13 +14,13 @@ type TaskListProps = {
 export default function TaskList({ tasks, onToggleComplete, onDelete, onReorder }: TaskListProps) {
   if (tasks.length === 0) {
     return (
-      <div className="text-center text-muted-foreground py-10 h-60 flex items-center justify-center">
+      <div className="text-center text-muted-foreground py-10 min-h-60 flex items-center justify-center">
         <p>No tasks yet. Add one to get started!</p>
       </div>
     );
   }
   return (
-    <ScrollArea className="h-60 w-full pr-3">
+    <ScrollArea className="min-h-60 w-full pr-3">
       <div className="space-y-2">
         {tasks.map((task, index) => (
           <TaskItem
