@@ -130,7 +130,7 @@ export default function Home() {
       <div className="w-full max-w-md">
         <Card className="shadow-2xl rounded-2xl transform transition-all duration-300">
           <Header />
-          <CardContent className="p-6 md:p-8">
+          <CardContent className="p-6">
             <QuoteDisplay taskHistory={taskHistory} currentTaskText={tasks.find(t => !t.completed)?.text} />
             <AddTaskForm onAddTask={handleAddTask} pastTasks={tasks.map(t => t.text).join(', ')} />
             <TaskList
