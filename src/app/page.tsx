@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -128,7 +129,7 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background font-body">
-      <div className="w-full max-w-md h-full md:h-auto">
+      <div className="w-full max-w-md h-screen md:h-auto">
         <Card className="shadow-2xl rounded-none md:rounded-lg h-full flex flex-col transform transition-all duration-300">
           <Header />
           <CardContent className="p-6 flex-grow overflow-hidden flex flex-col">
