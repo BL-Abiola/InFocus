@@ -9,6 +9,7 @@ import QuoteDisplay from "@/components/app/QuoteDisplay";
 import AddTaskForm from "@/components/app/AddTaskForm";
 import TaskList from "@/components/app/TaskList";
 import DailySummary from "@/components/app/DailySummary";
+import Onboarding from "@/components/app/Onboarding";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { playCompletionSound } from "@/lib/sounds";
 
@@ -16,6 +17,8 @@ const MAX_TASKS = 5;
 
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [userName, setUserName] = useState<string | null>(null);
+  const [isOnboarded, setIsOnboarded] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
 
@@ -26,8 +29,13 @@ export default function Home() {
       if (storedTasks) {
         setTasks(JSON.parse(storedTasks));
       }
+      const storedName = localStorage.getItem("zenith-focus-user");
+      if (storedName) {
+        setUserName(storedName);
+        setIsOnboarded(true);
+      }
     } catch (error) {
-      console.error("Failed to parse tasks from localStorage", error);
+      console.error("Failed to parse data from localStorage", error);
     }
   }, []);
 
@@ -35,15 +43,23 @@ export default function Home() {
     if (isClient) {
       try {
         localStorage.setItem("zenith-focus-tasks", JSON.stringify(tasks));
+        if (userName) {
+          localStorage.setItem("zenith-focus-user", userName);
+        }
       } catch (error) {
-        console.error("Failed to save tasks to localStorage", error);
+        console.error("Failed to save data to localStorage", error);
       }
     }
-  }, [tasks, isClient]);
+  }, [tasks, userName, isClient]);
 
   const completedTasks = tasks.filter((task) => task.completed);
   const totalTasks = tasks.length;
   const taskHistory = completedTasks.map(t => t.text);
+
+  const handleOnboardingComplete = (name: string) => {
+    setUserName(name);
+    setIsOnboarded(true);
+  };
 
   const handleAddTask = (text: string, category: TaskCategory) => {
     if (totalTasks >= MAX_TASKS) {
@@ -127,11 +143,15 @@ export default function Home() {
     );
   }
 
+  if (!isOnboarded) {
+    return <Onboarding onComplete={handleOnboardingComplete} />;
+  }
+
   return (
-    <main className="flex h-screen w-full flex-col items-center bg-background font-body">
+    <main className="flex h-screen w-full flex-col bg-background font-body">
       <div className="w-full h-full">
         <Card className="shadow-2xl rounded-none h-full flex flex-col transform transition-all duration-300 border-0">
-          <Header />
+          <Header userName={userName} />
           <CardContent className="p-6 flex-grow overflow-hidden flex flex-col">
             <QuoteDisplay taskHistory={taskHistory} currentTaskText={tasks.find(t => !t.completed)?.text} />
             <AddTaskForm onAddTask={handleAddTask} pastTasks={tasks.map(t => t.text).join(', ')} />
