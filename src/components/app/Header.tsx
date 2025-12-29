@@ -8,7 +8,7 @@ export default function Header({ userName }: HeaderProps) {
   return (
     <div className="text-center pt-8 pb-4 relative">
       <h1 className="text-4xl font-bold font-headline text-foreground">
-        ZenithFocus
+        InFocus
       </h1>
       <p className="text-muted-foreground mt-1">
         {userName ? `Let's focus, ${userName}.` : "Minimalist Productivity"}

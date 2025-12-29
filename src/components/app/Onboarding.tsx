@@ -42,7 +42,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     <main className="flex h-screen w-full flex-col items-center justify-center bg-background font-body p-4">
       <Card className="w-full max-w-md animate-fade-in shadow-2xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-headline">Welcome to ZenithFocus</CardTitle>
+          <CardTitle className="text-3xl font-headline">Welcome to InFocus</CardTitle>
           <CardDescription>Let's get you set up for peak productivity.</CardDescription>
         </CardHeader>
         <CardContent>

@@ -25,11 +25,11 @@ export default function Home() {
   useEffect(() => {
     setIsClient(true);
     try {
-      const storedTasks = localStorage.getItem("zenith-focus-tasks");
+      const storedTasks = localStorage.getItem("infocus-tasks");
       if (storedTasks) {
         setTasks(JSON.parse(storedTasks));
       }
-      const storedName = localStorage.getItem("zenith-focus-user");
+      const storedName = localStorage.getItem("infocus-user");
       if (storedName) {
         setUserName(storedName);
         setIsOnboarded(true);
@@ -42,9 +42,9 @@ export default function Home() {
   useEffect(() => {
     if (isClient) {
       try {
-        localStorage.setItem("zenith-focus-tasks", JSON.stringify(tasks));
+        localStorage.setItem("infocus-tasks", JSON.stringify(tasks));
         if (userName) {
-          localStorage.setItem("zenith-focus-user", userName);
+          localStorage.setItem("infocus-user", userName);
         }
       } catch (error) {
         console.error("Failed to save data to localStorage", error);
